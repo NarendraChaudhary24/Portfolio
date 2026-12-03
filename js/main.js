@@ -14,8 +14,22 @@ const projectsData = [
     technologies: ["Angular", "Node.js", "Express.js", "MongoDB", "Python", "ADB", "Autopsy", "OpenCV"],
     metrics: "Reduced manual forensic audit effort by over 60% with instant automated reporting",
     featured: true,
-    github: "https://github.com/NarendraChaudhary24",
+    github: "https://github.com/NarendraChaudhary24/Brihaspati--main",
+    liveUrl: "https://brihaspati.vercel.app/",
     type: "Research & Applied Cyber Forensics"
+  },
+  {
+    id: "air-guard",
+    title: "AirGuard – Air Quality Monitoring App",
+    category: "Full-Stack Web",
+    shortDesc: "Full-stack real-time air quality monitoring web app with Recharts analytics, K-Means anomaly detection, and automated email alerts.",
+    fullDesc: "Built a full-stack air quality monitoring web application using React, TypeScript, Vite, and Supabase. Features real-time air quality data tracking, interactive trend visualizations with Recharts, K-Means trend anomaly detection, automated email alert notifications via EmailJS, and a responsive UI styled with Tailwind CSS and Framer Motion.",
+    technologies: ["React", "TypeScript", "Vite", "Supabase", "Tailwind CSS", "Recharts", "K-Means", "EmailJS"],
+    metrics: "Real-time air quality visualization with trend anomaly detection & automated email alerts",
+    featured: true,
+    github: "https://github.com/NarendraChaudhary24/AirGuard",
+    liveUrl: "https://air-guard-topaz.vercel.app/",
+    type: "Full-Stack & Environmental Analytics"
   },
   {
     id: "vegetation-detection",
@@ -26,7 +40,8 @@ const projectsData = [
     technologies: ["Python", "OpenCV", "NumPy", "Matplotlib", "K-Means Clustering", "Image Processing"],
     metrics: "High accuracy vegetation separation under variable ambient field lighting",
     featured: true,
-    github: "https://github.com/NarendraChaudhary24",
+    github: "https://github.com/NarendraChaudhary24/vegetation-weed-detection",
+    liveUrl: "https://vegetation-weed-detection.vercel.app/",
     type: "Computer Vision & Agriculture"
   },
   {
@@ -38,7 +53,8 @@ const projectsData = [
     technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"],
     metrics: "Seamless rental checkout flow with responsive mobile-ready interface",
     featured: true,
-    github: "https://github.com/NarendraChaudhary24",
+    github: "https://github.com/NarendraChaudhary24/furniture_rental",
+    liveUrl: "https://furniturerental.vercel.app/",
     type: "Full-Stack Web Application"
   },
   {
@@ -50,7 +66,8 @@ const projectsData = [
     technologies: ["Python", "Pandas", "NumPy", "Matplotlib", "Data Analytics", "Automation"],
     metrics: "Eliminated repetitive manual analytics work through scheduled automation pipelines",
     featured: false,
-    github: "https://github.com/NarendraChaudhary24",
+    github: "https://github.com/NarendraChaudhary24/python-data-automation-tool",
+    liveUrl: "https://python-data-automation-tool.vercel.app/",
     type: "Data Engineering & Analytics"
   },
   {
@@ -62,7 +79,8 @@ const projectsData = [
     technologies: ["Embedded C/C++", "GPS Module", "GSM Module", "SMS Gateway", "Geofencing Logic"],
     metrics: "Real-time perimeter monitoring with zero-lag cellular boundary crossing alerts",
     featured: false,
-    github: "https://github.com/NarendraChaudhary24",
+    github: "https://github.com/NarendraChaudhary24/smart-gps-system",
+    liveUrl: "https://smart-gps-system.vercel.app/",
     type: "IoT & Embedded Systems"
   }
 ];
@@ -135,6 +153,10 @@ function renderProjects() {
         <div class="project-tech-tags">
           ${proj.technologies.slice(0, 4).map(t => `<span class="tech-tag">${t}</span>`).join('')}
           ${proj.technologies.length > 4 ? `<span class="tech-tag">+${proj.technologies.length - 4}</span>` : ''}
+        </div>
+        <div class="project-links-row">
+          ${proj.liveUrl ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-link-btn live" onclick="event.stopPropagation()"><i class="fas fa-external-link-alt"></i> Live Website</a>` : ''}
+          ${proj.github ? `<a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="project-link-btn repo" onclick="event.stopPropagation()"><i class="fab fa-github"></i> GitHub</a>` : ''}
         </div>
         <div class="project-footer">
           <span>View Specifications</span>
@@ -252,10 +274,11 @@ window.openProjectModal = function(id) {
         </div>
       ` : ''}
 
-      <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 1.25rem; border-top: 1px solid var(--border-card);">
-        <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-          <i class="fab fa-github"></i> View GitHub Profile
-        </a>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-card);">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+          ${proj.liveUrl ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-pdf btn-sm"><i class="fas fa-globe"></i> Open Live Website</a>` : ''}
+          ${proj.github ? `<a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"><i class="fab fa-github"></i> View GitHub Repo</a>` : ''}
+        </div>
         <button onclick="closeAllModals()" class="btn btn-primary btn-sm">
           Close Overview
         </button>
