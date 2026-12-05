@@ -53,7 +53,7 @@ const projectsData = [
       "Synthetic benchmark: 0.9615 skill extraction F1, 1.0 Recall@3 RAG retrieval, 5/5 Pytest security & E2E tests passing",
     featured: true,
     github: "https://github.com/NarendraChaudhary24/HireSense",
-    liveUrl: "https://hiresense-two.vercel.app/login",
+    liveUrl: "https://hiresense-two.vercel.app/",
     type: "AI, RAG & Full-Stack Platform",
   },
   {
